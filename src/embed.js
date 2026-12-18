@@ -149,10 +149,14 @@
       heading.textContent = node.heading || "";
       section.appendChild(heading);
 
+      // A blank line ("\n\n") in body starts a new paragraph.
       if (node.body) {
-        var body = el("p", "cc-tool__result-body");
-        body.textContent = node.body;
-        section.appendChild(body);
+        String(node.body).split(/\n\s*\n/).forEach(function (para) {
+          if (!para.trim()) return;
+          var body = el("p", "cc-tool__result-body");
+          body.textContent = para.trim();
+          section.appendChild(body);
+        });
       }
 
       if (node.links && node.links.length) {

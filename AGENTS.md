@@ -83,6 +83,9 @@ in a chip. Each chip is clickable and rewinds the user to that step.
 }
 ```
 
+`body` is plain text (no HTML). A blank line (`\n\n`) in it starts a new paragraph.
+Put URLs in `links`, not in `body`: body text is not linkified.
+
 `status` values: `clear` (green), `action_required` (orange), `ineligible` (red),
 `under_construction` (yellow diagonal stripes — for placeholder branches awaiting content).
 `signup` is optional — omit the key entirely to show no signup on that result.
